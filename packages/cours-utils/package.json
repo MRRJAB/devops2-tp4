@@ -18,5 +18,13 @@
   "devDependencies": {
     "typescript": "5.9.3",
     "vitest": "5.0.5"
+  },
+  "name": "@devops2/cours-utils",
+  "version": "0.2.0",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "registry": "http://nexus:18081/repository/npm-hosted/"
   }
 }
