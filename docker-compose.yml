@@ -3,7 +3,7 @@ name: tp4
 services:
   # ---------------- Base de données ----------------
   postgres:
-    image: postgres:16-alpine
+    image: localhost:18083/library/postgres:16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -70,12 +70,7 @@ services:
       start_period: 30s
     # ---------------- Front-end ----------------
   frontend:
-    build:
-      context: ./frontend
-      # Pendant le build, "nexus" désigne la machine hôte, où Nexus publie le port 8081
-      extra_hosts:
-        - "nexus:host-gateway"
-    image: tp4/frontend:dev
+    image: localhost:18083/cours-frontend:1.0.0
     restart: unless-stopped
     environment:
       # Appel serveur à serveur : on utilise le nom du service, pas "localhost"
@@ -102,10 +97,10 @@ services:
     mem_limit: ${NEXUS_MEM_LIMIT:-2g}
     ports:
       # 8081 sur toutes les interfaces : les builds Docker l'atteignent via host-gateway
-      - "8081:8081"
+      - "18081:8081"
       # Ports Docker réservés au client Docker de la machine (HTTP accepté pour localhost)
-      - "127.0.0.1:8082:8082"   # docker-hosted : push
-      - "127.0.0.1:8083:8083"   # docker-group : pull
+      - "127.0.0.1:18082:8082"   # docker-hosted : push
+      - "127.0.0.1:18083:8083"   # docker-group : pull
     volumes:
       - nexus-data:/nexus-data
     healthcheck:
@@ -119,6 +114,8 @@ services:
   # Usage : docker compose run --rm npm <dossier> <arguments npm>
   #   ex.  docker compose run --rm npm frontend ci
   npm:
+    extra_hosts:
+      - "nexus:host-gateway"
     image: node:22
     profiles: ["tools"]
     # Linux : HOST_UID / HOST_GID dans .env (sortie de "id -u" / "id -g") si vous n'êtes pas l'utilisateur 1000
