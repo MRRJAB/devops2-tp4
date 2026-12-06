@@ -11,7 +11,7 @@ if [[ -n ${die_tool:-} ]]; then
 fi
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NEXUS_URL="http://localhost:8081"
+NEXUS_URL="http://localhost:18081"
 API="$NEXUS_URL/service/rest"
 
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }

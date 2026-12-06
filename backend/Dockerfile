@@ -1,5 +1,5 @@
 # ---- 1. Build : dépendances + panneau d'administration ----
-FROM node:22-alpine AS build
+FROM node:22-bookworm-slim AS build
 WORKDIR /opt/app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ COPY . .
 RUN npm run build
 
 # ---- 2. Image d'exécution ----
-FROM node:22-alpine
+FROM node:22-bookworm-slim
 WORKDIR /opt/app
 ENV NODE_ENV=production
 COPY --from=build --chown=node:node /opt/app ./
